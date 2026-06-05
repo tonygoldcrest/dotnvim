@@ -1,6 +1,7 @@
 return {
 	{
 		"stevearc/conform.nvim",
+		event = "BufWritePre",
 		keys = {
 			{ "<Leader>lf", function() require("conform").format({ async = true }) end, desc = "Format file" },
 		},

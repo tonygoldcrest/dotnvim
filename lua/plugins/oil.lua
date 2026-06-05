@@ -21,6 +21,22 @@ return {
 			win_options = {
 				winbar = "%!v:lua.get_oil_winbar()",
 			},
+			view_options = {
+				show_hidden = false,
+			},
+			keymaps = {
+				["q"] = "actions.close",
+				["<C-g>"] = {
+					callback = function()
+						Snacks.input({ prompt = "Go to path: ", completion = "dir", default = require("oil").get_current_dir() }, function(path)
+							if path and path ~= "" then
+								require("oil").open(vim.fn.expand(path))
+							end
+						end)
+					end,
+					desc = "Go to path",
+				},
+			},
 		},
 		dependencies = { { "nvim-mini/mini.icons", opts = {} } },
 		lazy = false,

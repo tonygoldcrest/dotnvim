@@ -2,6 +2,7 @@ return {
 	{
 		"nvim-mini/mini.nvim",
 		version = "*",
+		event = "VeryLazy",
 		keys = {
 			{ "<Leader>r", function() local _ = MiniFiles.close() or MiniFiles.open() end, desc = "File explorer" },
 			{

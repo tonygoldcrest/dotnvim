@@ -1,6 +1,7 @@
 return {
 	{
 		"neovim/nvim-lspconfig",
+		event = "VeryLazy",
 		dependencies = {
 			{
 				"folke/lazydev.nvim",
@@ -21,7 +22,7 @@ return {
 					client:request_sync("workspace/executeCommand", {
 						command = "eslint.applyAllFixes",
 						arguments = {
-							{ uri = vim.uri_from_bufnr(bufnr), version = vim.lsp.util.buf_versions[bufnr] },
+							{ uri = vim.uri_from_bufnr(bufnr) },
 						},
 					}, nil, bufnr)
 				end,
