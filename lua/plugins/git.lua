@@ -1,6 +1,7 @@
 return {
 	{ "tpope/vim-fugitive" },
 	{ "lewis6991/gitsigns.nvim", opts = {} },
+	{ "esmuellert/codediff.nvim", },
 	{
 		"NeogitOrg/neogit",
 		lazy = true,
@@ -11,7 +12,7 @@ return {
 		},
 		cmd = "Neogit",
 		keys = {
-			{ "<leader>gg", "<cmd>Neogit<cr>", desc = "Show Neogit UI" }
+			{ "<C-g>", "<cmd>Neogit<cr>", desc = "Show Neogit UI" }
 		}
 	}
 }

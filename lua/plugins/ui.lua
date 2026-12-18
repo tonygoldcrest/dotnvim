@@ -1,9 +1,10 @@
 return {
 	{
-		"rebelot/kanagawa.nvim",
+		"sainnhe/everforest",
 		priority = 1000,
 		config = function()
-			vim.cmd("colorscheme kanagawa-dragon")
+			vim.g.everforest_background = "hard"
+			vim.cmd("colorscheme everforest")
 		end,
 	},
 

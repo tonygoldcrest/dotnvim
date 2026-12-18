@@ -25,7 +25,7 @@ require('config.diagnostics')
 require("lazy").setup({
 	{ import = "plugins" },
 }, {
-	install = { colorscheme = { "kanagawa" } },
+	install = { colorscheme = { "everforest" } },
 	checker = { enabled = true, notify = false },
 })
 

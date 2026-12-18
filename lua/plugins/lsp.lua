@@ -16,15 +16,10 @@ return {
 			{
 				"<Leader>p",
 				function()
-					local bufnr = vim.api.nvim_get_current_buf()
-					local client = vim.lsp.get_clients({ bufnr = bufnr, name = "eslint" })[1]
-					if not client then return end
-					client:request_sync("workspace/executeCommand", {
-						command = "eslint.applyAllFixes",
-						arguments = {
-							{ uri = vim.uri_from_bufnr(bufnr) },
-						},
-					}, nil, bufnr)
+					vim.lsp.buf.code_action({
+						apply = true,
+						context = { only = { "source.fixAll.eslint" } },
+					})
 				end,
 				desc = "ESLint fix all"
 			},
@@ -61,6 +56,8 @@ return {
 					},
 				},
 			})
+
+			vim.lsp.enable('tailwindcss')
 
 			vim.lsp.config("eslint", { packageManager = "bun" })
 
